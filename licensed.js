@@ -87,12 +87,19 @@
     if(!marks.length)throw Error('The provider returned a passage without supported verse markers.');
     // Headings belong to the following verse, not the previous verse's body.
     // Strip display-only chapter/reference labels before partitioning the text.
-    const headings=new Map();
+    const headings=new Map(),inlineNotes=[];
+    for(const n of [...body.querySelectorAll('.f,.fe,.x,.footnote')]){
+      if(!body.contains(n)||marks.some(m=>n.contains(m.node)))continue;
+      const prev=marks.filter(m=>m.node.compareDocumentPosition(n)&4).at(-1);
+      const f=doc.createDocumentFragment();f.append(n.cloneNode(true));
+      inlineNotes.push({v:prev?.v||marks[0].v,html:sanitized(f)});
+      n.remove();
+    }
     const headingSelector='h1,h2,h3,h4,h5,h6,.s,.s1,.s2,.s3,.s4,.ms,.ms1,.ms2,.mr,.r,.d,.sp,.qa,.section-heading,.psalm-title,.psalm-doxology';
     for(const h of [...body.querySelectorAll(headingSelector)]){
       if(!body.contains(h)||h.closest('.extra_text')||marks.some(m=>h.contains(m.node)))continue;
       const next=marks.find(m=>h.compareDocumentPosition(m.node)&4);
-      if(!next)continue;
+      if(!next){h.remove();continue;}
       const f=doc.createDocumentFragment();f.append(h.cloneNode(true));
       const klass=h.classList.contains('d')||h.classList.contains('psalm-title')?'ps-title':'sect';
       const safe=sanitized(f);
@@ -130,7 +137,7 @@
       shown+=count;
     }
     if(!shown)throw Error('The provider display limit does not permit this passage.');
-    return {verses,shown,limited,notes:limited?'':notes.join(''),copyright:copyright.join('')};
+    return {verses,shown,limited,notes:(limited?'':notes.join(''))+inlineNotes.filter(n=>verses[n.v]).map(n=>'<p><b>'+n.v+'</b> '+n.html+'</p>').join(''),copyright:copyright.join('')};
   }
   // Compatibility with the initial gateway's plain-text ESV response. The HTML
   // gateway is preferred; text fallback preserves exact passage wording.
