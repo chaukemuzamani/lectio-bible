@@ -17,7 +17,7 @@ const path=require('node:path');
       requests.push(u.searchParams.get('version'));
       assert.equal(route.request().headers()['cache-control']??'no-cache','no-cache');
       const ver=u.searchParams.get('version'),ch=u.searchParams.get('chapter');
-      const content='<p class="s1">Synthetic opening heading</p><p class="p"><span class="c">99</span><span class="v" data-number="99" data-sid="JHN 1:1">1:1</span> '+ver+' synthetic A <span class="wj">spoken synthetic A</span></p><p class="s1">Synthetic next heading</p><p class="p"><span class="c">99</span><span class="v" data-number="99" data-sid="JHN 1:2">1:2</span> synthetic B <img src=x onerror="window.bad=1"></p>';
+      const content='<p class="s1">Synthetic opening heading</p><p class="p"><span class="c">99</span><span class="v" data-number="99" data-sid="JHN 1:1">1:1</span> '+ver+' synthetic A <span class="wj">spoken synthetic A</span><span class="f"><span class="ft">Synthetic editorial note</span></span></p><p class="s1">Synthetic next heading</p><p class="p"><span class="c">99</span><span class="v" data-number="99" data-sid="JHN 1:2">1:2</span> synthetic B <img src=x onerror="window.bad=1"></p>';
       const data=ver==='esv'?{passages:['<h3>Synthetic opening heading</h3><p><b class="verse-num">1</b> esv synthetic A</p><h3>Synthetic next heading</h3><p><b class="verse-num">2</b> synthetic B</p>']}:{data:{id:'JHN.'+ch,content,copyright:'Synthetic copyright '+ver},meta:{fumsToken:'synthetic-'+ver+'-'+ch}};
       return route.fulfill({json:data,headers:{'Access-Control-Allow-Origin':'*','Cache-Control':'no-store'}});
     }
@@ -41,10 +41,12 @@ const path=require('node:path');
       assert.equal(await page.locator('.licensed-row .licensed-heading').count(),0);
       assert.equal(await page.locator('.licensed-heading').count(),2);
       assert.equal(await page.locator('.licensed-row .vn').allTextContents().then(a=>a.join(',')),'1,2');
-      assert.equal(await page.locator('.licensed-row').filter({hasText:'99'}).count(),0);
+      assert.equal(await page.locator('.licensed-row').filter({hasText:/\b99\b/}).count(),0);
       if(id!=='ESV'){
         const speech=page.locator('.licensed-text .provider-wj').first();
         assert.equal(await speech.count(),1);
+        assert.equal(await page.locator('.licensed-row .provider-ft').count(),0);
+        assert.equal(await page.locator('.notes .provider-ft').count(),1);
         await page.evaluate(()=>{S.red=1;render()});
         await page.locator('.red-enabled .provider-wj').first().waitFor();
         assert.notEqual(await speech.evaluate(e=>getComputedStyle(e).color),await speech.evaluate(e=>getComputedStyle(e.parentElement).color));
