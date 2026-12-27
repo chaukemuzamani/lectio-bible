@@ -26,29 +26,35 @@
   }
   const permitted=new Set('P DIV SPAN B STRONG I EM SUP SUB BR SMALL H2 H3 H4 H5 UL OL LI A BLOCKQUOTE SECTION HR'.split(' '));
   const permittedClass=/^(?:[a-zA-Z][\w-]{0,48})$/;
+  // Build a fresh allowlisted tree inside an inert template. Never attach,
+  // adopt or clone unsanitized provider nodes into the live document.
   function sanitized(fragment){
-    const root=document.createElement('div');root.append(fragment.cloneNode(true));
-    for(const el of [...root.querySelectorAll('*')]){
-      if(!el.parentNode)continue;
-      if(!permitted.has(el.tagName)){
-        if(/^(SCRIPT|STYLE|NOSCRIPT|IFRAME|OBJECT|EMBED|SVG|MATH|FORM|LINK|META|IMG|VIDEO|AUDIO|INPUT|BUTTON|TEMPLATE)$/i.test(el.tagName))el.remove();
-        else el.replaceWith(...el.childNodes);
-        continue;
+    const safe=document.createElement('template'), root=safe.content, owner=root.ownerDocument;
+    const blocked=new Set('SCRIPT STYLE NOSCRIPT IFRAME OBJECT EMBED SVG MATH FORM LINK META IMG VIDEO AUDIO INPUT BUTTON TEMPLATE'.split(' '));
+    function append(node,target){
+      if(node.nodeType===3){target.append(owner.createTextNode(node.data));return;}
+      if(node.nodeType!==1)return;
+      const tag=node.tagName.toUpperCase();
+      if(blocked.has(tag))return;
+      if(!permitted.has(tag)||tag==='A'){
+        for(const child of node.childNodes)append(child,target);
+        return;
       }
-      const cls=(el.getAttribute('class')||'').split(/\s+/).filter(x=>permittedClass.test(x)).filter(x=>!['w','v','vn','row','tag','hl','fn','alt','xref','sect','hit'].includes(x));
-      const title=el.getAttribute('title');
-      for(const a of [...el.attributes])el.removeAttribute(a.name);
+      const el=owner.createElement(tag.toLowerCase());
+      const cls=(node.getAttribute('class')||'').split(/\s+/).filter(x=>permittedClass.test(x)).filter(x=>!['w','v','vn','row','tag','hl','fn','alt','xref','sect','hit'].includes(x));
       if(cls.length)el.className=cls.map(x=>'provider-'+x).join(' ');
+      const title=node.getAttribute('title');
       if(title)el.setAttribute('title',title);
-      // Remove href/IDs and executable attributes. External attribution link is generated separately.
-      if(el.tagName==='A')el.replaceWith(...el.childNodes);
+      for(const child of node.childNodes)append(child,el);
+      target.append(el);
     }
-    return root.innerHTML;
+    for(const node of fragment.childNodes)append(node,root);
+    return safe.innerHTML;
   }
   function parseHTML(html,provider,maxVerses=500){
     if(typeof html!=='string'||!html.trim())throw Error('No passage was returned.');
-    const doc=new DOMParser().parseFromString(html,'text/html');
-    const body=doc.body;
+    const input=document.createElement('template');input.innerHTML=html;
+    const body=input.content,doc=body.ownerDocument;
     // Keep copyright and footnote material separately from the last verse.
     const copyright=[],notes=[];
     for(const el of [...body.querySelectorAll('.copyright, .footnotes, .footnote-body')]){
@@ -121,6 +127,7 @@
       const passage=Array.isArray(payload.passages)?payload.passages.join('\n'):'';
       parsed=/<(?:p|b|div|span)\b/i.test(passage)?parseHTML(passage,'esv',maxVerses):parseESVText(passage,maxVerses);
       notice=esvNotice;
+      if(parsed.copyright){const cp=document.createElement('template');cp.innerHTML=parsed.copyright;const supplied=cp.content.textContent.trim();if(supplied)notice+=' ' + supplied;}
     }else{
       const data=payload.data;
       if(data?.id!==book+'.'+ch)throw Error('The returned chapter does not match the request.');
