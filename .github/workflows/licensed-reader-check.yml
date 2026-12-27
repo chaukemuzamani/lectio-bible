@@ -1,0 +1,27 @@
+name: Licensed reader checks
+on:
+  push:
+    branches: [licensed-online]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  synthetic-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Module tests
+        run: node tools/test-online-module.cjs
+      - name: Install browser test tools
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Run synthetic browser checks
+        run: |
+          sed -i "s@executablePath:'/usr/bin/chromium',@@" tools/test-online.cjs
+          node tools/test-online.cjs
