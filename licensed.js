@@ -95,7 +95,7 @@
       inlineNotes.push({v:prev?.v||marks[0].v,html:sanitized(f)});
       n.remove();
     }
-    const headingSelector='h1,h2,h3,h4,h5,h6,.s,.s1,.s2,.s3,.s4,.ms,.ms1,.ms2,.mr,.r,.d,.sp,.qa,.section-heading,.psalm-title,.psalm-doxology';
+    const headingSelector='h1,h2,h3,h4,h5,h6,.s,.s1,.s2,.s3,.s4,.mt,.mt1,.mt2,.mt3,.mte,.mte1,.mte2,.ms,.ms1,.ms2,.mr,.r,.d,.sp,.qa,.section-heading,.psalm-title,.psalm-doxology';
     for(const h of [...body.querySelectorAll(headingSelector)]){
       if(!body.contains(h)||h.closest('.extra_text')||marks.some(m=>h.contains(m.node)))continue;
       const next=marks.find(m=>h.compareDocumentPosition(m.node)&4);
