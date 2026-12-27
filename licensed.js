@@ -65,13 +65,56 @@
       const f=doc.createDocumentFragment();f.append(block.cloneNode(true));
       (isCopyright?copyright:notes).push(sanitized(f));block.remove();
     }
-    // Providers use explicit verse-number markers. Never infer numbers from prose.
-    const marks=[...body.querySelectorAll(provider==='esv'?'.verse-num, .chapter-num':'.v[data-number],span.v')].map(node=>{
-      const txt=provider==='esv'&&node.classList.contains('chapter-num')?'1':(node.getAttribute('data-number')||node.textContent||'').trim();
-      const m=txt.match(/^(\d{1,3})(?:[-–](\d{1,3}))?$/);
-      return m&&{node,v:+m[1],end:+(m[2]||m[1]),label:txt};
-    }).filter(Boolean).filter((x,i,a)=>!a.some(y=>y!==x&&x.node.contains(y.node))).filter((x,i,a)=>!(x.node.classList.contains('chapter-num')&&a.some(y=>y!==x&&y.v===1)));
+    // Extract explicit provider verse identifiers (not chapter labels). The
+    // reference metadata takes precedence over display text or data-number.
+    const markerSelector=provider==='esv'?'.verse-num':'.v[data-number], .v[data-sid], span.v, .verse-num';
+    function marker(node){
+      const ref=node.getAttribute('data-sid')||node.getAttribute('data-verse-id')||'';
+      const fromRef=ref.match(/[:.](\d{1,3})(?:[-–](\d{1,3}))?$/);
+      const raw=(node.getAttribute('data-number')||node.textContent||'').trim();
+      const display=raw.match(/^(?:\d{1,3}[:.])?(\d{1,3})(?:[-–](\d{1,3}))?$/);
+      const m=fromRef||display;
+      if(!m)return null;
+      return {node,v:+m[1],end:+(m[2]||m[1]),label:m[1]+(m[2]?'–'+m[2]:'')};
+    }
+    let marks=[...body.querySelectorAll(markerSelector)].map(marker).filter(Boolean)
+      .filter((x,i,a)=>!a.some(y=>y!==x&&x.node.contains(y.node)));
+    // ESV may supply the chapter number instead of the first verse marker.
+    if(provider==='esv'&&!marks.some(x=>x.v===1)){
+      const n=body.querySelector('.chapter-num');
+      if(n)marks.unshift({node:n,v:1,end:1,label:'1'});
+    }
     if(!marks.length)throw Error('The provider returned a passage without supported verse markers.');
+    // Headings belong to the following verse, not the previous verse's body.
+    // Strip display-only chapter/reference labels before partitioning the text.
+    const headings=new Map();
+    const headingSelector='h1,h2,h3,h4,h5,h6,.s,.s1,.s2,.s3,.s4,.ms,.ms1,.ms2,.mr,.r,.d,.sp,.qa,.section-heading,.psalm-title,.psalm-doxology';
+    for(const h of [...body.querySelectorAll(headingSelector)]){
+      if(!body.contains(h)||h.closest('.extra_text')||marks.some(m=>h.contains(m.node)))continue;
+      const next=marks.find(m=>h.compareDocumentPosition(m.node)&4);
+      if(!next)continue;
+      const f=doc.createDocumentFragment();f.append(h.cloneNode(true));
+      const klass=h.classList.contains('d')||h.classList.contains('psalm-title')?'ps-title':'sect';
+      const safe=sanitized(f);
+      headings.set(next.node,(headings.get(next.node)||'')+'<div class="'+klass+' licensed-heading">'+safe+'</div>');
+      h.remove();
+    }
+    const markerNodes=new Set(marks.map(m=>m.node));
+    for(const n of [...body.querySelectorAll('.chapter-num,.chapter-number,.c,.cp,.cl,.extra_text,.verse-end')]){
+      if(!markerNodes.has(n)&&!marks.some(m=>n.contains(m.node)))n.remove();
+    }
+    // If a Range lies wholly inside a styled span, clone its ancestors as well.
+    // Otherwise a speech/poetry/italic class is lost at every verse boundary.
+    function slice(range){
+      let f=range.cloneContents();
+      let ancestor=range.commonAncestorContainer;
+      if(ancestor.nodeType!==1)ancestor=ancestor.parentElement;
+      while(ancestor&&ancestor!==body&&body.contains(ancestor)){
+        const shell=ancestor.cloneNode(false);shell.append(f);f=doc.createDocumentFragment();f.append(shell);
+        ancestor=ancestor.parentElement;
+      }
+      return sanitized(f);
+    }
     const verses=Object.create(null);let shown=0,limited=false;
     for(let i=0;i<marks.length;i++){
       const {node,v,end,label}=marks[i],count=end-v+1;
@@ -79,12 +122,11 @@
       const range=doc.createRange();range.setStartAfter(node);
       if(i+1<marks.length)range.setEndBefore(marks[i+1].node);
       else range.setEnd(body,body.childNodes.length);
-      const html=sanitized(range.cloneContents());
-      // A leading title is kept, preceding verse text is never duplicated.
+      const html=slice(range);
       let before='';
       if(i===0){const lead=doc.createRange();lead.setStart(body,0);lead.setEndBefore(node);before=sanitized(lead.cloneContents())}
       if(verses[v])throw Error('Unexpected duplicate verse numbering.');
-      verses[v]={html:before+html,end,label};
+      verses[v]={html:before+html,heading:headings.get(node)||'',end,label};
       shown+=count;
     }
     if(!shown)throw Error('The provider display limit does not permit this passage.');
@@ -108,7 +150,7 @@
       const m=marks[i],v=+m[1],start=m.index+m[0].length,end=marks[i+1]?.index??main.length;
       if(verses[v]||v<1)throw Error('Unexpected ESV numbering.');
       const lead=i===0?main.slice(0,m.index).trim():'';
-      verses[v]={html:(lead?htmlEscape(lead).replace(/\n/g,'<br>')+'<br>':'')+htmlEscape(main.slice(start,end).trim()).replace(/\n/g,'<br>'),label:String(v),end:v};
+      verses[v]={html:htmlEscape(main.slice(start,end).trim()).replace(/\n/g,'<br>'),heading:lead?'<div class="sect licensed-heading">'+htmlEscape(lead)+'</div>':'',label:String(v),end:v};
       shown++;
     }
     const limited=shown<marks.length;
@@ -127,7 +169,6 @@
       const passage=Array.isArray(payload.passages)?payload.passages.join('\n'):'';
       parsed=/<(?:p|b|div|span)\b/i.test(passage)?parseHTML(passage,'esv',maxVerses):parseESVText(passage,maxVerses);
       notice=esvNotice;
-      if(parsed.copyright){const cp=document.createElement('template');cp.innerHTML=parsed.copyright;const supplied=cp.content.textContent.trim();if(supplied)notice+=' ' + supplied;}
     }else{
       const data=payload.data;
       if(data?.id!==book+'.'+ch)throw Error('The returned chapter does not match the request.');
