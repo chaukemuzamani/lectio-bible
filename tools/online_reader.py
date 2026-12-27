@@ -20,7 +20,16 @@ def integrate(s):
 .licensed-text .provider-bd{font-weight:bold}
 .licensed-row{margin-bottom:.4em}
 .licensed-text .provider-nd{font-variant:small-caps}
-.licensed-text .provider-wj{color:inherit}
+/* Keep the verse number inline; preserve subsequent poetry/paragraph breaks. */
+.licensed-row .licensed-text{display:inline}
+.licensed-row .licensed-text>p:first-child,.licensed-row .licensed-text>div:first-child{display:inline}
+.licensed-row .licensed-text>p:empty,.licensed-row .licensed-text>div:empty{display:none}
+.licensed-heading{display:block;margin:.9em 0 .35em;font-family:var(--display);font-size:1.12em;font-weight:600;line-height:1.3;color:var(--ink)}
+.licensed-heading.ps-title{font-size:.88em;font-weight:400;font-style:italic}
+.licensed-heading p,.licensed-heading h2,.licensed-heading h3,.licensed-heading h4{margin:0;font:inherit}
+.licensed-text.red-enabled .provider-wj,.licensed-text.red-enabled .provider-red-letter,.licensed-text.red-enabled .provider-words-of-jesus,.licensed-text.red-enabled .provider-redletter{color:var(--wj)}
+.licensed-row,.licensed-sect{overflow-wrap:anywhere}
+
 </style>
 </head>''')
     rep('const V=[','''const Licensed=window.LectioLicensed;

@@ -38,21 +38,27 @@ async function renderLicensed(seq,page){
   const pch=par&&pd&&pd.map[book]!=null?mapCh(book,ch,id,par):ch;
   const [A,B]=await Promise.all([read(id,ch),par&&pd&&pd.map[book]!=null?read(par,pch):null]);
   if(!active())return;
-  const rows=new Map();
-  // Align by the existing canonical verse references; never guess words or
-  // generate missing licensed text. Adjacent-chapter matches are not fetched.
+  // Group all overlapping canonical references, including verse bridges.
+  // A combined verse is rendered once, alongside all matching parallel verses.
+  const parents=new Map(),entries=[];
+  function root(k){if(!parents.has(k))parents.set(k,k);const p=parents.get(k);if(p!==k)parents.set(k,root(p));return parents.get(k)}
+  function union(a,b){a=root(a);b=root(b);if(a!==b)parents.set(Math.max(a,b),Math.min(a,b))}
   function collect(data,vid,col){
     if(!data)return;
     const add=(v,t)=>{
-      const [kc,kv]=kjvRef(vid,book,data.chapter,v);
-      const key=kc*1000+kv;
-      if(!rows.has(key))rows.set(key,{a:[],b:[],kc,kv});
-      rows.get(key)[col].push({v,t,c:data.chapter});
+      const keys=[];
+      const end=isOnline(vid)?t.end:v;
+      for(let vv=v;vv<=end;vv++)for(const [kc,kv] of toK(vid,book,data.chapter,vv))keys.push(kc*1000+kv);
+      if(!keys.length)return;
+      keys.forEach(k=>union(keys[0],k));
+      entries.push({v,t,c:data.chapter,col,key:keys[0]});
     };
     if(data.online)Object.entries(data.online.verses).forEach(([v,t])=>add(+v,t));
     if(data.local)data.local.forEach((t,i)=>add(i+1,t));
   }
   collect(A,id,"a");collect(B,par,"b");
+  const rows=new Map();
+  for(const e of entries){const key=root(e.key);if(!rows.has(key))rows.set(key,{a:[],b:[],kc:Math.floor(key/1000),kv:key%1000});rows.get(key)[e.col].push(e)}
   const [apA,apB]=await Promise.all([A.local?prepApprox(id,book,[[ch,A.local.length]]).catch(()=>null):null,B?.local?prepApprox(par,book,[[pch,B.local.length]]).catch(()=>null):null]);
   if(!active())return;
   REG=[];
@@ -67,24 +73,33 @@ async function renderLicensed(seq,page){
   page.className="page "+(comparing?"parallel":S.layout);
   if(comparing)h+='<div class="cols-head"><div>'+esc(vi.name)+'</div><div>'+esc(pvi.name)+'</div></div>';
   function cell(entries,vid,col,ap,notes){
-    const vinfo_=vinfo(vid);
-    return entries.map(({v,t,c})=>{
+    const vinfo_=vinfo(vid);let heads="",body="",para=false;
+    for(const {v,t,c} of entries){
       const label=isOnline(vid)?t.label:String(v);
       const number='<span class="'+(col==="a"?"vn":"avn")+'" title="Verse '+esc(label)+'">'+esc(label)+'</span>';
-      if(isOnline(vid))return number+'<div class="licensed-text" lang="en">'+t.html+'</div>';
+      if(isOnline(vid)){
+        heads+=t.heading||"";
+        // The provider's first paragraph is inline with our own verse number.
+        // Red-letter markup is honored only when supplied by the publisher.
+        body+=(body?" ":"")+number+'<div class="licensed-text'+(S.red?' red-enabled':'')+'" lang="en">'+t.html+'</div>';
+        continue;
+      }
       const [kc,kv]=kjvRef(vid,book,c,v);
       const r=renderTokens(t||"",vinfo_,{v,col,notes,ver:vid,book,ch:c,kc,kv,ap});
-      return r.h+titleHTML(r)+number+'<span'+langAttr(vinfo_)+'>'+r.body+'</span>';
-    }).join(" ");
+      heads+=r.h;para=para||r.p;
+      body+=(body?" ":"")+titleHTML(r)+number+'<span'+langAttr(vinfo_)+'>'+r.body+'</span>';
+    }
+    return {heads,body,para};
   }
   for(const r of [...rows.values()].sort((a,b)=>a.kc-b.kc||a.kv-b.kv)){
-    const a=cell(r.a,id,"a",apA,notesA),b=comparing?cell(r.b,par,"b",apB,notesB):"";
-    // Verse actions refer only to the primary edition, never a fabricated verse.
-    const v=r.a[0]?.v;
-    const attr=v?' data-v="'+v+'"':'';
-    const hl=v&&S.hl===v?' hl':'';
-    if(comparing)h+='<div class="row licensed-row'+hl+'"'+attr+'><div><span class="tag">'+esc(vi.short)+'</span>'+a+'</div><div class="alt"><span class="tag">'+esc(pvi.short)+'</span>'+b+'</div></div>';
-    else h+='<div class="v licensed-row'+hl+'"'+attr+'>'+a+'</div>';
+    const a=cell(r.a,id,"a",apA,notesA),b=comparing?cell(r.b,par,"b",apB,notesB):{heads:"",body:"",para:false};
+    const v=r.a[0]?.v,attr=v?' data-v="'+v+'"':'',hl=v&&S.hl===v?' hl':'';
+    if(comparing){
+      if(a.heads||b.heads)h+='<div class="row sect-row licensed-sect"><div>'+a.heads+'</div><div class="alt">'+b.heads+'</div></div>';
+      h+='<div class="row licensed-row'+hl+(a.para||b.para?' pstart':'')+'"'+attr+'><div><span class="tag">'+esc(vi.short)+'</span>'+a.body+'</div><div class="alt"><span class="tag">'+esc(pvi.short)+'</span>'+b.body+'</div></div>';
+    }else{
+      h+=a.heads+'<div class="v licensed-row'+hl+(a.para?' pstart':'')+'"'+attr+'>'+a.body+'</div>';
+    }
   }
   if(notesA.length||notesB.length){
     const list=(arr,col,name)=>arr.length?'<h4>Notes — '+esc(name)+'</h4><ol>'+arr.map((n,i)=>'<li id="n-'+col+'-'+(i+1)+'"><b>'+noteLetter(i)+' · '+ch+':'+n.v+'</b><span>'+esc(n.t)+'</span></li>').join("")+'</ol>':"";
@@ -93,7 +108,7 @@ async function renderLicensed(seq,page){
   for(const n of notices){
     if(n.notes)h+='<section class="notes licensed-text"><h4>Notes — '+esc(vinfo(n.id).short)+'</h4>'+n.notes+'</section>';
     h+='<section class="licensed-notice"><b>'+esc(vinfo(n.id).short)+'</b><p>'+esc(n.notice)+'</p>';
-    if(n.id==="ESV")h+='<p>'+esc(Licensed.copyNotice)+' <a href="https://www.esv.org/" target="_blank" rel="noopener">ESV.org</a></p>';
+    if(n.id==="ESV")h+=(n.copyright||'')+'<p>'+esc(Licensed.copyNotice)+' <a href="https://www.esv.org/" target="_blank" rel="noopener">ESV.org</a></p>';
     else h+='<p>Provided by <a href="https://api.bible/" target="_blank" rel="noopener">API.Bible</a>.</p>';
     h+='</section>';
   }

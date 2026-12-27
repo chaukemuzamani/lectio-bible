@@ -17,8 +17,8 @@ const path=require('node:path');
       requests.push(u.searchParams.get('version'));
       assert.equal(route.request().headers()['cache-control']??'no-cache','no-cache');
       const ver=u.searchParams.get('version'),ch=u.searchParams.get('chapter');
-      const content='<p><span class="v" data-number="1">1</span> '+ver+' synthetic A <span class="v" data-number="2">2</span> synthetic B <img src=x onerror="window.bad=1"></p>';
-      const data=ver==='esv'?{passages:['<p><b class="verse-num">1</b> esv synthetic A <b class="verse-num">2</b> synthetic B</p>']}:{data:{id:'JHN.'+ch,content,copyright:'Synthetic copyright '+ver},meta:{fumsToken:'synthetic-'+ver+'-'+ch}};
+      const content='<p class="s1">Synthetic opening heading</p><p class="p"><span class="c">99</span><span class="v" data-number="99" data-sid="JHN 1:1">1:1</span> '+ver+' synthetic A <span class="wj">spoken synthetic A</span><span class="f"><span class="ft">Synthetic editorial note</span></span></p><p class="s1">Synthetic next heading</p><p class="p"><span class="c">99</span><span class="v" data-number="99" data-sid="JHN 1:2">1:2</span> synthetic B <img src=x onerror="window.bad=1"></p>';
+      const data=ver==='esv'?{passages:['<h3>Synthetic opening heading</h3><p><b class="verse-num">1</b> esv synthetic A</p><h3>Synthetic next heading</h3><p><b class="verse-num">2</b> synthetic B</p>']}:{data:{id:'JHN.'+ch,content,copyright:'Synthetic copyright '+ver},meta:{fumsToken:'synthetic-'+ver+'-'+ch}};
       return route.fulfill({json:data,headers:{'Access-Control-Allow-Origin':'*','Cache-Control':'no-store'}});
     }
     if(u.hostname!=='lectio.test')return route.abort();
@@ -38,11 +38,28 @@ const path=require('node:path');
       await page.locator('.licensed-text').filter({hasText:'synthetic A'}).first().waitFor();
       assert(await page.locator('.licensed-notice').count());
       assert.equal(await page.locator('.licensed-text img').count(),0);
+      assert.equal(await page.locator('.licensed-row .licensed-heading').count(),0);
+      assert.equal(await page.locator('.licensed-heading').count(),2);
+      assert.equal(await page.locator('.licensed-row .vn').allTextContents().then(a=>a.join(',')),'1,2');
+      assert.equal(await page.locator('.licensed-row').filter({hasText:/\b99\b/}).count(),0);
+      if(id!=='ESV'){
+        const speech=page.locator('.licensed-text .provider-wj').first();
+        assert.equal(await speech.count(),1);
+        assert.equal(await page.locator('.licensed-row .provider-ft').count(),0);
+        assert.equal(await page.locator('.notes .provider-ft').count(),1);
+        await page.evaluate(()=>{S.red=1;render()});
+        await page.locator('.red-enabled .provider-wj').first().waitFor();
+        assert.notEqual(await speech.evaluate(e=>getComputedStyle(e).color),await speech.evaluate(e=>getComputedStyle(e.parentElement).color));
+      }
     }
     await page.selectOption('#parSel','ESV');
     await page.locator('.cols-head').waitFor();
     assert.equal(await page.locator('.licensed-notice').count(),2);
     assert.equal(await page.locator('.row.licensed-row').count(),2);
+    assert.equal(await page.locator('.row.licensed-sect').count(),2);
+    assert.equal(await page.locator('.row.licensed-row .licensed-heading').count(),0);
+    const bridge=await page.evaluate(()=>LectioLicensed.parseHTML('<p><span class="v" data-sid="JHN 1:1-2" data-number="1-2">1-2</span>fictional bridge</p>','apiBible'));
+    assert.equal(bridge.verses[1].end,2);assert.equal(bridge.verses[1].label,'1–2');
     await page.selectOption('#verSel','KJV');
     await page.locator('.row.licensed-row').filter({hasText:'local synthetic A'}).first().waitFor();
     assert.equal(await page.locator('.licensed-notice').count(),1);
