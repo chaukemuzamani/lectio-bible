@@ -149,7 +149,7 @@
  },
  {
   "date": "2026-12-27",
-  "commit": null,
+  "commit": "73d9046",
   "version": "2.0.0",
   "title": "Version 2.0.0 — Licensed translations online",
   "notes": [
@@ -157,6 +157,19 @@
    "Compare the new editions side by side with existing offline editions or other online editions.",
    "Publisher copyright notices and API.Bible usage reporting are included. Licensed text is not stored for offline use.",
    "Existing Bible editions, themes, saved verses, dictionaries and commentary tools remain available. Licensed editions have reference-based navigation and dictionary search; full-text search and word links remain available for supported local editions."
+  ]
+ },
+ {
+  "date": "2026-12-27",
+  "commit": null,
+  "version": "2.0.1",
+  "title": "Version 2.0.1 — Online reader formatting fixes",
+  "notes": [
+   "Section headings and book titles now appear above the verses they introduce, not inside verse text.",
+   "Verse labels use provider verse references; chapter markers are suppressed.",
+   "Words of Jesus use the publisher’s red-letter markup when available and the red-letter setting is enabled.",
+   "Parallel rows align by canonical references, including combined verse ranges. Footnotes and cross references are separated from the passage text.",
+   "Offline translations, local study features, copyright attribution and licensed usage reporting are unchanged."
   ]
  }
 ]
