@@ -123,6 +123,8 @@ try{{var pin=JSON.parse(localStorage.getItem("lectio.pin")||"null");if(pin&&/^[0
 </body>
 </html>
 '''
+from online_reader import integrate
+doc=integrate(doc)
 open(f"{OUT}/index.html","w",encoding="utf-8").write(doc)
 # manifest
 json.dump({"name":"Lectio Bible","short_name":"Lectio","description":"Many Bible versions side by side, with Hebrew and Greek word details.",
@@ -133,7 +135,7 @@ json.dump({"name":"Lectio Bible","short_name":"Lectio","description":"Many Bible
 # service worker
 open(f"{OUT}/sw.js","w").write(f'''// Lectio service worker — build {build}
 const SHELL="lectio-shell-{build}",DATA="lectio-data",FONTS="lectio-fonts";
-const SHELL_FILES=["./","index.html","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/apple-touch-icon.png","icons/favicon-32.png","data/morph.json","data/vrs.json"];
+const SHELL_FILES=["./","index.html","licensed.js","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/apple-touch-icon.png","icons/favicon-32.png","data/morph.json","data/vrs.json"];
 self.addEventListener("install",e=>{{e.waitUntil(caches.open(SHELL).then(c=>c.addAll(SHELL_FILES)).then(()=>self.skipWaiting()))}});
 // On update: drop old app shells, and refresh only the saved Bible files whose contents changed
 async function refreshData(){{
