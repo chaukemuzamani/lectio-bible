@@ -421,6 +421,20 @@ body.at-home .side-nav{display:none!important}
 </style>
 
 
+<script src="licensed.js"></script>
+<style>
+.licensed-notice{font-size:12px;line-height:1.5;margin:16px 0;color:var(--muted);overflow-wrap:anywhere}
+.licensed-notice a{color:inherit;text-decoration:underline}
+.licensed-status{font-size:13px;margin:12px 0}
+.licensed-text .provider-q,.licensed-text .provider-q1,.licensed-text .provider-q2{margin-left:12px}
+.licensed-text p,.licensed-text div{margin:0}
+.licensed-text h2,.licensed-text h3,.licensed-text h4{font-size:1em;margin:.65em 0 .3em}
+.licensed-text .provider-it{font-style:italic}
+.licensed-text .provider-bd{font-weight:bold}
+.licensed-row{margin-bottom:.4em}
+.licensed-text .provider-nd{font-variant:small-caps}
+.licensed-text .provider-wj{color:inherit}
+</style>
 </head>
 <body>
 <header class="bar"><div class="bar-in">
@@ -507,7 +521,7 @@ body.at-home .side-nav{display:none!important}
     <div class="set-row"><span>Quotation marks<br><small class="muted">added where a version prints none</small></span><div class="seg" id="quoteSeg"><button data-q="1">On</button><button data-q="0">Off</button></div></div>
     <div class="set-row"><span>Supplied words in italics</span><div class="seg" id="italSeg"><button data-i="1">On</button><button data-i="0">Off</button></div></div>
     <h3 class="set-h">More</h3>
-    <div class="set-row" id="offRow" hidden><span>Offline reading<br><small class="muted" id="offNote">Save the selected version on this device</small></span><button id="offBtn" style="background:none;border:1px solid var(--rule);border-radius:6px;padding:6px 12px;cursor:pointer">Save offline</button></div>
+    <div class="set-row" id="offRow" hidden><span>Offline reading<br><small class="muted" id="offNote">Save eligible editions on this device (licensed online editions excluded)</small></span><button id="offBtn" style="background:none;border:1px solid var(--rule);border-radius:6px;padding:6px 12px;cursor:pointer">Save offline</button></div>
     <div class="set-row" id="instRow" hidden><span>Install app<br><small class="muted" id="instNote">Add Lectio to your home screen or desktop</small></span><button id="instBtn" style="background:none;border:1px solid var(--rule);border-radius:6px;padding:6px 12px;cursor:pointer">Install</button></div>
     <div class="set-row"><span>Highlights</span><button class="tx-btn" id="hlOpen" style="background:none;border:1px solid var(--rule);border-radius:6px;padding:6px 12px;cursor:pointer">Saved verses</button></div>
     <div class="set-row"><span>Word details panel</span><div class="seg" id="dockSeg"><button data-d="1">Show</button><button data-d="0">Hide</button></div></div>
@@ -521,7 +535,7 @@ body.at-home .side-nav{display:none!important}
       <p><b>Footnotes.</b> The KJV translators' margin notes, and the footnotes of the BSB and the WEB (Yahweh edition), appear as red letters in the text and in a list below each chapter.</p>
       <p><b>Greek editions.</b> NA28, SBL, Textus Receptus and Byzantine each use that edition's choice of words, drawn from the STEPBible amalgamated text. Spelling and word order follow the STEPBible base text, so they can differ slightly from the printed editions.</p>
       <p><b>Numbering.</b> Each version keeps its own chapter and verse numbers: the Synodal and Church Slavonic use Septuagint psalm numbers (Psalm 23 is 22) and count psalm titles as verses, JPS follows the Hebrew Bible (Malachi 4 is Malachi 3:19–24), Douay-Rheims the Vulgate and Brenton the Septuagint. Compare lines the two versions up verse by verse and shows the other version's own verse numbers where they differ. Highlights stay on the same verse in every version.</p>
-      <p><b>Licences.</b> Public domain: KJV, WEB, BSB, ASV, YLT, Darby, Webster, Geneva, Douay-Rheims, Tyndale, BBE, Brenton, UKJV, OEB, NHEB-ME, WMB, JPS 1917, Synodal, Church Slavonic, Makarius. CC BY-SA 4.0: LSV (Covenant Press), FBV, Shona (© 2017 Biblica). Hebrew and Greek tagging, lexicons and grammar: STEPBible.org / Tyndale House, CC BY 4.0, reformatted for this reader (source: github.com/STEPBible). Cross-references: OpenBible.info (CC BY, readers’ votes; via github.com/scrollmapper/bible_databases) and the Treasury of Scripture Knowledge (public domain). Commentaries (public domain): Matthew Henry, Jamieson-Fausset-Brown, Barnes (New Testament), Clarke and Spurgeon’s Treasury of David from the CrossWire SWORD modules (as packaged by github.com/CalvinMagezi/berea), and Gill from the Free Use Bible API (via github.com/joathanmf/bibliaco-dados). Bible dictionary: Easton’s Bible Dictionary (1897), Smith’s Bible Dictionary (1884) and Hitchcock’s Bible Names (1869), public domain, from the Christian Classics Ethereal Library editions (via github.com/neuu-org/bible-dictionary-dataset, CC BY 4.0); the International Standard Bible Encyclopedia (1915), public domain, from the CrossWire ISBE module (as converted by github.com/brandonr2630/coc-website). Dictionaries under “Full entry”: Strong’s Hebrew and Greek dictionaries from Open Scriptures (CC BY-SA); Brown–Driver–Briggs (1906, public domain), digital text by Eliran Wong (github.com/eliranwong/unabridged-BDB-Hebrew-lexicon); Liddell & Scott’s Intermediate Greek–English Lexicon, text provided by the Perseus Digital Library with funding from The Annenberg CPB/Project, CC BY-SA 3.0 US (via github.com/blinskey/middle-liddell). NASB, NKJV, ESV, CJB, NIV, NLT, CSB, AMP, the modern Russian translations and all Xitsonga Bibles are under copyright, so they open on Bible.com.</p>
+      <p><b>Licences.</b> Public domain: KJV, WEB, BSB, ASV, YLT, Darby, Webster, Geneva, Douay-Rheims, Tyndale, BBE, Brenton, UKJV, OEB, NHEB-ME, WMB, JPS 1917, Synodal, Church Slavonic, Makarius. CC BY-SA 4.0: LSV (Covenant Press), FBV, Shona (© 2017 Biblica). Hebrew and Greek tagging, lexicons and grammar: STEPBible.org / Tyndale House, CC BY 4.0, reformatted for this reader (source: github.com/STEPBible). Cross-references: OpenBible.info (CC BY, readers’ votes; via github.com/scrollmapper/bible_databases) and the Treasury of Scripture Knowledge (public domain). Commentaries (public domain): Matthew Henry, Jamieson-Fausset-Brown, Barnes (New Testament), Clarke and Spurgeon’s Treasury of David from the CrossWire SWORD modules (as packaged by github.com/CalvinMagezi/berea), and Gill from the Free Use Bible API (via github.com/joathanmf/bibliaco-dados). Bible dictionary: Easton’s Bible Dictionary (1897), Smith’s Bible Dictionary (1884) and Hitchcock’s Bible Names (1869), public domain, from the Christian Classics Ethereal Library editions (via github.com/neuu-org/bible-dictionary-dataset, CC BY 4.0); the International Standard Bible Encyclopedia (1915), public domain, from the CrossWire ISBE module (as converted by github.com/brandonr2630/coc-website). Dictionaries under “Full entry”: Strong’s Hebrew and Greek dictionaries from Open Scriptures (CC BY-SA); Brown–Driver–Briggs (1906, public domain), digital text by Eliran Wong (github.com/eliranwong/unabridged-BDB-Hebrew-lexicon); Liddell & Scott’s Intermediate Greek–English Lexicon, text provided by the Perseus Digital Library with funding from The Annenberg CPB/Project, CC BY-SA 3.0 US (via github.com/blinskey/middle-liddell). ESV, NASB 1995, NASB 2020 and NKJV are licensed online reading editions. They are not included in offline downloads, bulk search or word-link processing. NASB and NKJV chapter views are reported to API.Bible using its Fair Use Management System (FUMS); its reporting script is provided by API.Bible. No account or highlight data is sent by Lectio. Copyright notices supplied by the providers appear with every chapter. Scripture quotations marked “ESV” are from the ESV® Bible (The Holy Bible, English Standard Version®), © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved. The ESV text may not be quoted in any publication made available to the public by a Creative Commons license. The ESV may not be translated into any other language. Users may not copy or download more than 500 verses of the ESV Bible or more than one half of any book of the ESV Bible. <a href="https://www.esv.org/" target="_blank" rel="noopener">ESV.org</a>. Other copyrighted versions remain available on Bible.com.</p>
       <p>Text sources: scrollmapper/bible_databases, BibleNLP/ebible, seven1m/open-bibles, STEPBible-Data.</p>
     </div>
   </div></div></div>
@@ -552,7 +566,13 @@ body.at-home .side-nav{display:none!important}
 <script>
 /*RELEASES*/const RELEASES=[{"v":"1.14","date":"2026-10-31","title":"Cross-references and commentaries","notes":["Tap a verse number, then Cross-references or Commentary.","Cross-references: OpenBible.info’s 341,000 links, most linked by readers first, each with its verse text in the version you’re reading; or the Treasury of Scripture Knowledge’s 300,000 references grouped by word.","Commentaries: Matthew Henry, Jamieson-Fausset-Brown, Barnes (New Testament), Clarke, Gill and Spurgeon’s Treasury of David (Psalms). They open on the verse you tapped; “Read the whole chapter” shows the rest, and verse references in them can be tapped.","‹ and › step to the previous or next verse without closing the window."],"id":null},{"v":"1.13","date":"2026-10-31","title":"Chapter buttons always in reach","notes":["Previous and next chapter buttons now float at the sides of the screen (in the bottom corners on phones), so you can turn the chapter without scrolling to the end. The buttons at the bottom of the chapter are still there.","Updates arrive sooner: the installed app now checks for a new version whenever it is opened or brought back to the screen, and switches to it straight away."],"id":"a61fb7d"},{"v":"1.12","date":"2026-10-31","title":"Bible dictionary","notes":["A Bible dictionary with Easton’s (1897), Smith’s (1884), the International Standard Bible Encyclopedia (1915) and Hitchcock’s meanings of Bible names: 11,365 entries, opened from the home screen.","Search it, or browse by letter; each article has a tab per dictionary, and its 134,000 verse references open the verse in the version you’re reading.","Word details: the Dictionary button opens the article for the word you tapped (Jerusalem, Aaron, tongue …), and Full entry shows what a name means.","Search also lists matching dictionary entries above the verses."],"id":"8cf64fc"},{"v":"1.11","date":"2026-10-19","title":"Meanings for the most common words","notes":["Word details now list meanings for the most common Greek words too — λόγος, ἐν, εἰς, διά, καί, εἰμί, ὁ and about 300 others — whose dictionary entries are divided into I., II. as well as 1., 2. (John 1:1 λόγος: ▸III. the Word).","Dictionary shorthand is written out (“pres” → present tense, “esp.” → especially, “cl.” → classical Greek), and about 100 meaning names were written by hand where the dictionary's wording didn't make a clear name.","Words whose dictionary entry belongs to a different word (διαπαντός, which uses διά's) show the dictionary text instead of the wrong meanings."],"id":"b0351ab"},{"v":"1.10","date":"2026-10-19","title":"Meanings checked word by word","notes":["Every Greek word's meanings were checked: where Abbott-Smith divides a meaning into (a), (b)…, these now appear as 1a, 1b, and ▸ marks the exact one for your verse (πληρόω in Acts 2:2: ▸1a. to fill … (of things)).","Meanings are named by their definition, with notes like “of persons” or “in general” in brackets, instead of sub-headings or grammar notes.","Words whose dictionary entry can't be divided cleanly show the dictionary text as before, rather than a guessed list."],"id":"30f4b14"},{"v":"1.9","date":"2026-10-19","title":"Clearer meaning names","notes":["Word details: Greek meanings are named by their definition instead of a sub-heading (πληρόω: “1. to fill, make full” rather than “1. of things”); about 150 words corrected."],"id":"f540d7d"},{"v":"1.8","date":"2026-10-19","title":"Meanings in word details, and this changelog","notes":["Word details list a word's meanings, numbered, and ▸ marks the meaning the dictionary gives for the verse you're reading.","Settings › What's new shows every update. In the installed app you can switch back to an earlier version if an update causes problems."],"id":"8198655"},{"v":"1.7","date":"2026-10-19","title":"Install help for HarmonyOS","notes":["Instructions for adding Lectio to the home screen on HarmonyOS (Huawei Browser)."],"id":"c1fe9ce","site":1},{"v":"1.6","date":"2026-10-18","title":"Install help","notes":["An Install the app card with step-by-step instructions for Android, iPhone and links opened inside other apps."],"id":"12482bc","site":1},{"v":"1.5","date":"2026-10-18","title":"Home screen and themes","notes":["A home screen with Continue reading, Saved verses and Settings.","Themes: Auto, Light, Sepia and Dark.","Choose a Bible language and a default version to open in."],"id":"c64943d"},{"v":"1.4","date":"2026-10-18","title":"Strong's, BDB and Liddell","notes":["New dictionaries under Full entry: Strong's (Hebrew and Greek), the full Brown–Driver–Briggs and Liddell & Scott's Intermediate Greek–English Lexicon.","Verse references in BDB can be tapped to go to that verse.","Open ⤢ shows a long entry in a large window."],"id":"8f719d2"},{"v":"1.3","date":"2026-10-18","title":"Uses in the original language","notes":["Uses lists every verse where a Hebrew or Greek word appears, in the original text with the word marked and your version underneath.","It also shows the word's forms with counts and how the KJV translates it."],"id":"e09c45f"},{"v":"1.2","date":"2026-10-18","title":"Quotation marks, headings and psalm titles","notes":["Quotation marks added where a version prints none (KJV, ASV, Darby, Webster, UKJV, Geneva, Douay-Rheims, Tyndale, BBE, Brenton, Synodal, Church Slavonic, Makarius); Russian uses «…» and „…“.","Words of Jesus: the red runs exactly from his opening to his closing quotation mark, so the narrator stays black.","Section headings and paragraphs in every version, with links to parallel passages; Russian headings for the Russian and Slavonic texts.","Psalm titles are set apart from verse 1.","Each version keeps its own chapter and verse numbers; Compare lines them up verse by verse."],"id":"cb5fdf7"},{"v":"1.1","date":"2026-10-18","title":"Words of Jesus in red","notes":["The words of Jesus are shown in red in every version.","The installed app now downloads only the Bible files that changed in an update."],"id":"ab06c08"},{"v":"1.0","date":"2026-10-18","title":"First installable version","notes":["29 Bibles to read and compare side by side: English (KJV, BSB, WEB, LSV, ASV, YLT, Geneva, Douay-Rheims and more), Messianic and Jewish, the Hebrew Old Testament, four Greek New Testaments, Russian Synodal, Church Slavonic, Makarius and Shona.","Word links between the two columns, and word details with the Hebrew or Greek, grammar and meaning.","Footnotes from the KJV, BSB and WEB; highlights that follow the verse into every version; search by words, reference or Strong's number.","Copyrighted versions (NASB, NKJV, ESV, NIV and others, modern Russian and Xitsonga Bibles) open the same chapter on Bible.com.","Installable on phones and computers, with offline reading."],"id":"5fb3fcf"}];/*END RELEASES*/
 const IS_SITE=true;   // true on the installed site (set by build.py): earlier versions can be opened there
+const Licensed=window.LectioLicensed;
+const isOnline=id=>Licensed.isOnline(id);
 const V=[
+ {id:"ESV",name:"English Standard Version",short:"ESV",lang:"en",g:"English — licensed online",hint:"online only"},
+ {id:"NASB1995",name:"New American Standard Bible 1995",short:"NASB 1995",lang:"en",g:"English — licensed online",hint:"online only"},
+ {id:"NASB2020",name:"New American Standard Bible 2020",short:"NASB 2020",lang:"en",g:"English — licensed online",hint:"online only"},
+ {id:"NKJV",name:"New King James Version",short:"NKJV",lang:"en",g:"English — licensed online",hint:"online only"},
  {id:"BSB",name:"Berean Standard Bible",short:"BSB",lang:"en",g:"English — modern",hint:"closest to ESV/NASB · notes"},
  {id:"WEB",name:"World English Bible",short:"WEB",lang:"en",g:"English — modern"},
  {id:"WEBY",name:"World English Bible, Yahweh ed.",short:"WEB-Y",lang:"en",g:"English — modern",hint:"notes"},
@@ -613,12 +633,20 @@ function loadVer(id){
   if(VC[id])return Promise.resolve(VC[id]);
   if(VP[id])return VP[id];
   const vi=vinfo(id);
+  if(isOnline(id)){
+    return VP[id]=loadVer("KJV").then(d=>{
+      const books=d.books.filter(b=>PROT.includes(b.n)).map(b=>({n:b.n,cn:b.cn}));
+      const map={};books.forEach((b,i)=>map[b.n]=i);
+      return VC[id]={t:vi.name,books,map,online:true};
+    });
+  }
   VP[id]=(vi.dir?fetchJSON("data/"+vi.dir+"/index.json").then(d=>({t:d.t,books:d.b.map(([n,c,i])=>({n,cn:c,i})),split:1}))
                  :fetchJSON("data/"+id+".json").then(d=>({t:d.t,books:d.b.map(b=>({n:b.n,cn:b.c.length,c:b.c}))})))
    .then(d=>{d.map={};d.books.forEach((b,i)=>d.map[b.n]=i);VC[id]=d;return d});
   return VP[id];
 }
 async function loadBook(id,name){
+  if(isOnline(id))return null; // Never bulk-load licensed text.
   const d=await loadVer(id);const b=d.books[d.map[name]];if(!b)return null;
   if(!d.split)return b.c;
   const k=id+"|"+name;if(BC_[k])return BC_[k];
@@ -734,7 +762,7 @@ function alignWords(S,stems,rev,toks,lang){
   return out;
 }
 async function prepApprox(verId,book,chapters){
-  const vi=vinfo(verId);if(vi.tagged||PROT.indexOf(book)<0||!S.dockOn)return null;
+  const vi=vinfo(verId);if(isOnline(verId)||vi.tagged||PROT.indexOf(book)<0||!S.dockOn)return null;
   const al=await loadAlign(verId);if(!al)return null;
   const nt=PROT.indexOf(book)>=NT_START,ids=nt?["GRK","TR"]:["HEB"];
   // the original-language verses behind each native verse (English numbering)
@@ -834,15 +862,23 @@ function renderTokens(v,vi,ctx){
 function titleHTML(r){return r.title?'<span class="ps-title">'+r.title.trim()+'</span>':''}
 
 let renderSeq=0;
+let licensedAbort=null;
 async function render(){
   const seq=++renderSeq,page=$("#page");
+  if(licensedAbort){licensedAbort.abort();licensedAbort=null;}
+  if(isOnline(S.ver)||isOnline(resolvePar())){
+    if(atHome()){page.innerHTML="";return;}
+    return renderLicensed(seq,page);
+  }
   await loadVrs();
   let d;
   try{d=await loadVer(S.ver)}catch(e){page.innerHTML='<div class="loading">Could not load '+esc(vinfo(S.ver).name)+'. Check your connection and reopen the page.</div>';return}
+  if(seq!==renderSeq)return;
   if(d.map[S.book]==null){const o=orderedBooks(d);S.book=o.all.includes("John")?"John":o.all[0];S.ch=1}
   const bk=d.books[d.map[S.book]];S.ch=Math.min(Math.max(1,S.ch),bk.cn);
   const parId=resolvePar();
   const [verses,pd]=await Promise.all([getChapter(S.ver,S.book,S.ch),parId?loadVer(parId).catch(()=>null):null]);
+  if(seq!==renderSeq)return;
   // Compare: the other version's verses behind each verse of this chapter, by verse mapping
   let rows=null,pchs={},pch=null;
   if(pd&&pd.map[S.book]!=null){
@@ -862,6 +898,7 @@ async function render(){
       let at=0;rows.forEach((l,i)=>{if(l.some(([c,v])=>c===pch&&v<j+1))at=i});
       rows[at].push([pch,j+1]);rows[at].sort((a,b)=>a[0]-b[0]||a[1]-b[1]);seen.add(key)});
   }
+  if(seq!==renderSeq)return;
   const chaptersB=rows?Object.entries(pchs).map(([c,l])=>[+c,l.length]):[];
   const [apA,apB]=await Promise.all([prepApprox(S.ver,S.book,[[S.ch,verses.length]]).catch(()=>null),rows?prepApprox(parId,S.book,chaptersB).catch(()=>null):null]);
   if(seq!==renderSeq)return;
@@ -928,6 +965,126 @@ async function render(){
   updateDock(PROT.indexOf(S.book)>=0);
   if(pinned){pinned=null;$("#pinBtn").classList.remove("on")}
 }
+// Licensed chapter view, using the existing reader UI and local verse tools.
+async function renderLicensed(seq,page){
+  const ac=new AbortController();licensedAbort=ac;
+  const active=()=>seq===renderSeq&&!ac.signal.aborted&&!atHome();
+  const id=S.ver;
+  page.className="page "+S.layout;
+  page.innerHTML='<div class="loading">Loading chapter…</div>';
+  let d;
+  try{await loadVrs();d=await loadVer(id)}catch(e){if(active())page.innerHTML='<div class="loading">Could not load book navigation. Check your connection.</div>';return}
+  if(!active())return;
+  if(d.map[S.book]==null){const all=orderedBooks(d).all;S.book=all.includes("John")?"John":all[0];S.ch=1;}
+  const book=S.book,bk=d.books[d.map[book]],ch=S.ch=Math.min(Math.max(1,S.ch),bk.cn),par=resolvePar();
+  const vi=vinfo(id),pvi=par?vinfo(par):null,usfm=USFM[PROT.indexOf(book)];
+  $("#refLabel").textContent=bookLabel(book)+" "+ch;
+  document.documentElement.lang=vi.lang==="ru"?"ru":"en";
+  const notices=[],errors=[],reported=[];
+  async function read(vid,c){
+    try{
+      if(!isOnline(vid))return {local:await getChapter(vid,book,c)||[],chapter:c};
+      if(!usfm)throw Error("This book is not part of this edition.");
+      let cap=500;
+      if(vid==="ESV"){
+        const b=await loadBook("KJV",book);
+        if(!b)throw Error("Cannot verify the passage's display limit.");
+        cap=Math.min(500,Math.floor((b.reduce((a,v)=>a+v.length,0)-1)/2));
+      }
+      const result=await Licensed.fetchChapter(vid,usfm,c,{signal:ac.signal,maxVerses:cap});
+      if(!active())return {};
+      reported.push(result);notices.push(result);
+      return {online:result,chapter:c};
+    }catch(e){
+      if(active())errors.push({id:vid,message:e.message||"Unable to read this chapter."});
+      return {chapter:c};
+    }
+  }
+  const pd=par?await loadVer(par).catch(()=>null):null;
+  if(!active())return;
+  const pch=par&&pd&&pd.map[book]!=null?mapCh(book,ch,id,par):ch;
+  const [A,B]=await Promise.all([read(id,ch),par&&pd&&pd.map[book]!=null?read(par,pch):null]);
+  if(!active())return;
+  const rows=new Map();
+  // Align by the existing canonical verse references; never guess words or
+  // generate missing licensed text. Adjacent-chapter matches are not fetched.
+  function collect(data,vid,col){
+    if(!data)return;
+    const add=(v,t)=>{
+      const [kc,kv]=kjvRef(vid,book,data.chapter,v);
+      const key=kc*1000+kv;
+      if(!rows.has(key))rows.set(key,{a:[],b:[],kc,kv});
+      rows.get(key)[col].push({v,t,c:data.chapter});
+    };
+    if(data.online)Object.entries(data.online.verses).forEach(([v,t])=>add(+v,t));
+    if(data.local)data.local.forEach((t,i)=>add(i+1,t));
+  }
+  collect(A,id,"a");collect(B,par,"b");
+  const [apA,apB]=await Promise.all([A.local?prepApprox(id,book,[[ch,A.local.length]]).catch(()=>null):null,B?.local?prepApprox(par,book,[[pch,B.local.length]]).catch(()=>null):null]);
+  if(!active())return;
+  REG=[];
+  const notesA=[],notesB=[];
+  let h='<div class="head"><div class="chnum">'+ch+'</div><div class="head-txt"><div class="bookname">'+esc(bookLabel(book))+'</div><div class="vername">'+esc(vi.name)+(pvi?' · '+esc(pvi.name):'')+'</div></div></div>'+bibleComLinks();
+  h+='<div class="note licensed-status">Online editions require an internet connection. Word links and full-text search are available in offline editions.</div>';
+  if(par&&(!pd||pd.map[book]==null))h+='<div class="note">'+esc(pvi.name)+' does not contain this book.</div>';
+  if(par&&pch!==ch)h+='<div class="note">Comparison: '+esc(pvi.short)+' chapter '+pch+'; verse numbers follow each edition. Only these chapters are displayed.</div>';
+  for(const e of errors)h+='<div class="note" role="alert">'+esc(vinfo(e.id).short)+': '+esc(e.message)+' <button id="retryOnline">Try again</button></div>';
+  for(const n of notices)if(n.limited)h+='<div class="note">'+esc(vinfo(n.id).short)+': only the permitted portion is displayed. Continue at the publisher’s website.</div>';
+  const comparing=!!(par&&pd&&pd.map[book]!=null);
+  page.className="page "+(comparing?"parallel":S.layout);
+  if(comparing)h+='<div class="cols-head"><div>'+esc(vi.name)+'</div><div>'+esc(pvi.name)+'</div></div>';
+  function cell(entries,vid,col,ap,notes){
+    const vinfo_=vinfo(vid);
+    return entries.map(({v,t,c})=>{
+      const label=isOnline(vid)?t.label:String(v);
+      const number='<span class="'+(col==="a"?"vn":"avn")+'" title="Verse '+esc(label)+'">'+esc(label)+'</span>';
+      if(isOnline(vid))return number+'<div class="licensed-text" lang="en">'+t.html+'</div>';
+      const [kc,kv]=kjvRef(vid,book,c,v);
+      const r=renderTokens(t||"",vinfo_,{v,col,notes,ver:vid,book,ch:c,kc,kv,ap});
+      return r.h+titleHTML(r)+number+'<span'+langAttr(vinfo_)+'>'+r.body+'</span>';
+    }).join(" ");
+  }
+  for(const r of [...rows.values()].sort((a,b)=>a.kc-b.kc||a.kv-b.kv)){
+    const a=cell(r.a,id,"a",apA,notesA),b=comparing?cell(r.b,par,"b",apB,notesB):"";
+    // Verse actions refer only to the primary edition, never a fabricated verse.
+    const v=r.a[0]?.v;
+    const attr=v?' data-v="'+v+'"':'';
+    const hl=v&&S.hl===v?' hl':'';
+    if(comparing)h+='<div class="row licensed-row'+hl+'"'+attr+'><div><span class="tag">'+esc(vi.short)+'</span>'+a+'</div><div class="alt"><span class="tag">'+esc(pvi.short)+'</span>'+b+'</div></div>';
+    else h+='<div class="v licensed-row'+hl+'"'+attr+'>'+a+'</div>';
+  }
+  if(notesA.length||notesB.length){
+    const list=(arr,col,name)=>arr.length?'<h4>Notes — '+esc(name)+'</h4><ol>'+arr.map((n,i)=>'<li id="n-'+col+'-'+(i+1)+'"><b>'+noteLetter(i)+' · '+ch+':'+n.v+'</b><span>'+esc(n.t)+'</span></li>').join("")+'</ol>':"";
+    h+='<section class="notes">'+list(notesA,"a",vi.short)+(pvi?list(notesB,"b",pvi.short):"")+'</section>';
+  }
+  for(const n of notices){
+    if(n.notes)h+='<section class="notes licensed-text"><h4>Notes — '+esc(vinfo(n.id).short)+'</h4>'+n.notes+'</section>';
+    h+='<section class="licensed-notice"><b>'+esc(vinfo(n.id).short)+'</b><p>'+esc(n.notice)+'</p>';
+    if(n.id==="ESV")h+='<p>'+esc(Licensed.copyNotice)+' <a href="https://www.esv.org/" target="_blank" rel="noopener">ESV.org</a></p>';
+    else h+='<p>Provided by <a href="https://api.bible/" target="_blank" rel="noopener">API.Bible</a>.</p>';
+    h+='</section>';
+  }
+  const all=orderedBooks(d).all,bi=all.indexOf(book);
+  const prev=ch>1?[book,ch-1]:bi>0?[all[bi-1],d.books[d.map[all[bi-1]]].cn]:null;
+  const next=ch<bk.cn?[book,ch+1]:bi<all.length-1?[all[bi+1],1]:null;
+  h+='<nav class="pager">'+(prev?'<button id="prevBtn"><small>Previous</small><span>'+esc(bookLabel(prev[0]))+' '+prev[1]+'</span></button>':'')+(next?'<button class="next" id="nextBtn"><small>Next</small><span>'+esc(bookLabel(next[0]))+' '+next[1]+'</span></button>':'')+'</nav>';
+  page.innerHTML=h;
+  page.querySelectorAll("#retryOnline").forEach(b=>b.onclick=()=>render());
+  if(prev)$("#prevBtn").onclick=()=>go(...prev);
+  if(next)$("#nextBtn").onclick=()=>go(...next);
+  S._prev=prev;S._next=next;
+  for(const [sel,n] of [["#sidePrev",prev],["#sideNext",next]]){
+    const el=$(sel);el.hidden=!n;if(n){el.title=bookLabel(n[0])+" "+n[1];el.onclick=()=>go(...n)}
+  }
+  store.set("book",book);store.set("ch",ch);
+  try{history.replaceState(history.state,"","#"+ALLBOOKS.indexOf(book)+"."+ch)}catch(e){}
+  if(S.hl)page.querySelector('[data-v="'+S.hl+'"]')?.scrollIntoView({block:"center"});
+  applyHighlights();$("#vmenu").hidden=true;updateDock(PROT.includes(book));
+  if(pinned){pinned=null;$("#pinBtn").classList.remove("on")}
+  // Report only successfully displayed API.Bible chapters (never prefetches).
+  reported.forEach(Licensed.track);
+}
+
 function bibleComLinks(){
   const i=PROT.indexOf(S.book);if(i<0)return "";
   const nt=i>=NT_START;
@@ -1199,7 +1356,7 @@ function openVerseMenu(vn){
   if(!m.hidden&&vmFor===key){m.hidden=true;return}
   vmFor=key;
   m.innerHTML=HCOL.map(c=>'<button class="sw'+(c===cur?' on':'')+'" data-c="'+c+'" style="background:var(--h-'+c+')" aria-label="Highlight '+HNAME[c]+'" title="'+HNAME[c]+'"></button>').join("")+
-    '<span class="sep"></span>'+(cur?'<button class="tx" data-c="">Remove</button>':'')+'<button class="tx" data-copy>Copy</button>'+
+    '<span class="sep"></span>'+(cur?'<button class="tx" data-c="">Remove</button>':'')+(isOnline(S.ver)||isOnline(resolvePar())?'':'<button class="tx" data-copy>Copy</button>')+
     (PROT.indexOf(S.book)>=0?'<span class="vm-br"></span><button class="tx" data-study="x">Cross-references</button><button class="tx" data-study="c">Commentary</button>':'');
   m.hidden=false;
   const r=vn.getBoundingClientRect(),w=m.offsetWidth;
@@ -1238,6 +1395,7 @@ $("#hlOpen").onclick=()=>{closeSheets();openSheet("#hlSheet");showHighlights()};
 
 /* ---------- copy ---------- */
 async function copyVerse(vn){
+  if(isOnline(S.ver)||isOnline(resolvePar()))return;
   const holder=vn.closest("[data-v]");const v=+holder.dataset.v;
   const verses=await getChapter(S.ver,S.book,S.ch);const t=verses&&verses[v-1];if(!t)return;
   const txt=verseText(t)+" — "+bookLabel(S.book)+" "+S.ch+":"+v+" ("+vinfo(S.ver).short+")";
@@ -1317,6 +1475,12 @@ async function doSearch(){
     const dr=/^[A-Za-z][A-Za-z\s’'-]*$/.test(q)?dictSearch(q).slice(0,6):[];
     if(dr.length){h+='<div class="d-chips"><span>Bible dictionary:</span>'+dr.map(r=>'<button data-dk="'+esc(r[1])+'">'+esc(r[0])+'</button>').join("")+'</div>';
       body.innerHTML=h+'<div class="hits-meta">Searching…</div>';body.querySelectorAll("[data-dk]").forEach(b=>b.onclick=()=>openDict(b.dataset.dk))}}catch(e){}
+  if(isOnline(vid)){
+    body.innerHTML=h+'<div class="hits-meta">Reference and dictionary search only for online editions. Switch to an offline edition to search Bible text.</div>';
+    body.querySelectorAll("[data-dk]").forEach(b=>b.onclick=()=>openDict(b.dataset.dk));
+    body.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{const [n,c,v]=b.dataset.r.split("|");closeSheets();showReader(true);go(n,+c,v?+v:null)});
+    return;
+  }
   const words=norm(q).split(/\s+/).filter(w=>w.length>1);
   const hits=[];let total=0;
   for(const n of books){const c=await loadBook(vid,n);
@@ -1341,7 +1505,7 @@ function coreRendering(t){
 }
 async function strongSearch(strongQ,seq){
   const body=$("#searchBody");
-  const ov=origFor(strongQ),tv=vinfo(S.ver).orig?"KJV":S.ver;
+  const ov=origFor(strongQ),tv=(vinfo(S.ver).orig||isOnline(S.ver))?"KJV":S.ver;
   const od=await loadVer(ov),kd=await loadVer("KJV");
   const books=orderedBooks(od).all;
   body.innerHTML='<div class="hits-meta">Finding '+esc(strongQ)+' in '+esc(vinfo(ov).name)+'…</div>';
@@ -1570,11 +1734,11 @@ function openStudy(book,ch,v,tab){
 }
 function stepStudy(d){
   if(!ST)return;const vv=VC[S.ver];
-  getChapter(S.ver,ST.book,ST.ch).then(c=>{
+  getChapter(isOnline(S.ver)?"KJV":S.ver,ST.book,ST.ch).then(c=>{
     let {book,ch,v}=ST;v+=d;
     if(c&&v>c.length){const n=S._next&&ST.ch===S.ch&&ST.book===S.book?S._next:null;if(!n)return;book=n[0];ch=n[1];v=1}
     else if(v<1){if(ch<=1)return;ch--;v=999}
-    Promise.resolve(v===999?getChapter(S.ver,book,ch).then(cc=>cc?cc.length:1):v).then(vn=>{ST={...ST,book,ch,v:vn};renderStudy()});
+    Promise.resolve(v===999?getChapter(isOnline(S.ver)?"KJV":S.ver,book,ch).then(cc=>cc?cc.length:1):v).then(vn=>{ST={...ST,book,ch,v:vn};renderStudy()});
   });
 }
 $("#stPrev").onclick=()=>stepStudy(-1);$("#stNext").onclick=()=>stepStudy(1);
@@ -1663,8 +1827,8 @@ async function refreshHome(){
   try{
     const d=await loadVer(S.ver);if(!d||d.map[book]==null){$("#homeLast").hidden=true;return}
     const [nc,nv]=fromK(S.ver,book,c,v)[0]||[c,v];const vv=await getChapter(S.ver,book,nc);const t=vv&&vv[nv-1]?verseText(vv[nv-1]):"";
-    if(!t){$("#homeLast").hidden=true;return}
-    const q=$("#homeLastT");q.textContent=t.length>240?t.slice(0,240).replace(/\s+\S*$/,"")+"…":t;
+    if(!t&&!isOnline(S.ver)){$("#homeLast").hidden=true;return}
+    const q=$("#homeLastT");q.textContent=isOnline(S.ver)?"Open saved verse online":t.length>240?t.slice(0,240).replace(/\s+\S*$/,"")+"…":t;
     q.setAttribute("lang",vi.lang==="ru"?"ru":vi.lang==="he"?"he":vi.lang==="el"?"el":"en");if(vi.rtl)q.setAttribute("dir","rtl");else q.removeAttribute("dir");
     $("#homeLastR").textContent=bookLabel(book)+" "+nc+":"+nv+" · "+vi.short;
     $("#homeLast").dataset.go=book+"|"+nc+"|"+nv;$("#homeLast").hidden=false;
@@ -1674,6 +1838,8 @@ function atHome(){return document.body.classList.contains("at-home")}
 function showHome(push){
   if(atHome())return;
   closeSheets();$("#vmenu").hidden=true;$("#pop").hidden=true;unpin();
+  if(licensedAbort)licensedAbort.abort();
+  if(isOnline(S.ver)||isOnline(resolvePar())){++renderSeq;$("#page").innerHTML="";}
   document.body.classList.add("at-home");$("#home").hidden=false;window.scrollTo(0,0);refreshHome();
   if(push)try{history.pushState({home:1},"",location.pathname+location.search)}catch(e){}
 }
@@ -1682,6 +1848,7 @@ function showReader(push){
   document.body.classList.remove("at-home");$("#home").hidden=true;
   if(push)try{history.pushState({read:1},"","#"+ALLBOOKS.indexOf(S.book)+"."+S.ch)}catch(e){}
   sizeBar();updateDock(PROT.indexOf(S.book)>=0);window.scrollTo(0,0);
+  if(isOnline(S.ver)||isOnline(resolvePar()))render();
 }
 window.addEventListener("popstate",()=>{if(atHome())showReader(false);else showHome(false)});
 $("#homeRead").onclick=()=>showReader(true);
@@ -1710,6 +1877,7 @@ if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostnam
   }).catch(()=>{});
   $("#offRow").hidden=false;
   const offUrls=async id=>{
+    if(isOnline(id))return [];
     const vi=vinfo(id),u=[];
     if(vi.dir){const ix=await fetchJSON("data/"+vi.dir+"/index.json");u.push("data/"+vi.dir+"/index.json");ix.b.forEach(([n,c,i])=>u.push("data/"+vi.dir+"/"+i+".json"))}
     else u.push("data/"+id+".json");
@@ -1728,7 +1896,7 @@ if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostnam
         await Promise.all(urls.slice(i,i+6).map(async u=>{if(!(await cache.match(u))){const r=await fetch(u);if(r.ok)await cache.put(u,r)}done++}));
         btn.textContent=Math.round(done/urls.length*100)+"%";
       }
-      btn.textContent="Saved ✓";$("#offNote").textContent=vinfo(S.ver).short+(par?" + "+vinfo(par).short:"")+", Hebrew, Greek and word details are on this device";
+      btn.textContent="Saved ✓";$("#offNote").textContent=[S.ver,par].filter(id=>id&&!isOnline(id)).map(id=>vinfo(id).short).concat(["Hebrew, Greek and word details saved. Online editions are excluded."]).join(" · ");
     }catch(e){btn.textContent="Try again";btn.disabled=false;toast("Could not save everything. Check your connection and try again.")}
   };
   let deferred=null;
